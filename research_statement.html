@@ -110,7 +110,7 @@ also broadly interested in all aspects of <i>control of dynamical systems</i>, a
 <span><i class="fa fa-map-marker" aria-hidden="true"></i> Franklin Antonio Hall, Collaboratory 2300</span>
 </div>
 <div id="footer-text">
-Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
+Last edited on December 13<sup>th</sup> 2026  03:17AM (Time Zone: PST).
 </div> <!-- #footer-text -->
 </div> <!-- .footer-inner -->
 </footer>
@@ -182,6 +182,31 @@ Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
   applyTint();
   window.addEventListener('scroll', applyTint, { passive: true });
   window.addEventListener('resize', applyTint);
+  // Lecture videos (teaching page). Each .video-link is an ordinary link to a
+  // YouTube video, wrapped round its poster frame. A plain click swaps the
+  // embedded player in, so the player's script is fetched only for a video
+  // someone actually plays. Modified clicks (new tab, new window) are left to
+  // the link. So is every click when the page is opened straight from disk:
+  // the player identifies the embedding page by its referrer, a file:// page
+  // sends none, and the player then refuses to start.
+  var hosted = location.protocol === 'http:' || location.protocol === 'https:';
+  var videoLinks = document.querySelectorAll('.video-link[data-video]');
+  Array.prototype.forEach.call(videoLinks, function (a) {
+    a.addEventListener('click', function (e) {
+      if (!hosted || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      e.preventDefault();
+      var label = a.getAttribute('aria-label') || 'Lecture video';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(a.getAttribute('data-video')) + '?autoplay=1&rel=0';
+      frame.title = label.replace(/^Play the lecture video: /, '');
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('allowfullscreen', '');
+      a.parentNode.replaceChild(frame, a);
+      frame.focus();
+    });
+  });
 })();
 </script>
 </body>

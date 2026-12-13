@@ -697,6 +697,12 @@ ol li::marker { color: var(--faint); font-variant-numeric: tabular-nums; }
   max-width: 68ch;
 }
 
+/* A lede that runs to more than one paragraph: ordinary paragraph spacing
+   between them, with the larger lede margin kept only after the last. */
+.section-lede:has(+ .section-lede) { margin-bottom: 1.1rem; }
+
+.section-lede + .section-lede { margin-top: 0; }
+
 /* --------------------------------------------------------------------------
    9. Research cards
    -------------------------------------------------------------------------- */
@@ -841,6 +847,108 @@ ol li::marker { color: var(--faint); font-variant-numeric: tabular-nums; }
 }
 
 .card-link:hover .fa { transform: translateX(3px); }
+
+/* --------------------------------------------------------------------------
+   9b. Lecture videos (teaching page)
+   Each lecture is a research-style .card whose media slot holds a YouTube
+   video. The slot starts out as an ordinary link to the video, wrapped round
+   a poster frame; the script in mysite.conf swaps the player in on click.
+   Nothing is fetched from YouTube's player until someone asks for it, and
+   with JS off the link still opens the video.
+   -------------------------------------------------------------------------- */
+
+.lecture-grid { margin-top: 1.6rem; }
+
+.lecture-grid + .note { margin-top: 1.1rem; }
+
+/* A playing video should not shift under the cursor. */
+.lecture:hover { transform: none; }
+
+.video { background: #000; }
+
+.video-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 0;
+}
+
+.video-link:hover { border: 0; }
+
+/* The slot clips its overflow, so the usual outset ring would be invisible. */
+.video-link:focus-visible { outline-offset: -4px; }
+
+/* The classroom recordings are a wide strip letterboxed inside a 16:9 frame,
+   so the poster as YouTube serves it is mostly black bars. Zooming crops to
+   the strip, which fills the slot with the projected slide. Leave the
+   is-letterboxed class off a video whose poster already fills 16:9. */
+.video.is-letterboxed .video-link img { transform: scale(2.35); }
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(20, 15, 36, 0.82);
+  color: #fff;
+  font-size: 1.3rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+/* The triangle's visual centre sits left of its box; nudge it over. */
+.video-play .fa { margin-left: 4px; }
+
+/* A fixed indigo, not var(--accent): the dark theme's accent is a pale
+   lilac, which a white glyph cannot be read against. */
+.video-link:hover .video-play,
+.video-link:focus-visible .video-play {
+  background: #4f46c8;
+  transform: scale(1.08);
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Topic chips, pinned to the bottom of the card like .card-links so the
+   rows line up however long the summaries above them run. */
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: auto 0 0;
+  padding: 0.15rem 0 0;
+  max-width: none;
+}
+
+.tag-list li {
+  margin: 0;
+  padding: 0.16rem 0.6rem;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* A lecture card ends with its chips and then a links row (the slides).
+   The chips' auto margin already pins that pair to the bottom of the card,
+   so here the links row takes a fixed gap instead of its usual auto margin;
+   two auto margins would split the spare height and strand the chips. */
+.lecture .card-links { margin-top: 0.85rem; }
 
 /* --------------------------------------------------------------------------
    10. Timeline (education, employment, news)

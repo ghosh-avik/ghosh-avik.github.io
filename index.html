@@ -126,6 +126,7 @@ MathJax.Hub.Config({
         <div class="card-links">
           <a class="card-link" href="https://arxiv.org/abs/2608.18494" target="_blank" rel="noopener">TSG (under review) <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
           <a class="card-link" href="https://today.ucsd.edu/story/could-mobile-batteries-enable-electric-construction-vehicles-and-enhance-grid-resilience" target="_blank" rel="noopener">News and media <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="card-link" href="https://www.youtube.com/watch?v=Y6hvPIUpJQo" target="_blank" rel="noopener">Spotlight <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </li>
@@ -147,7 +148,7 @@ MathJax.Hub.Config({
           the guarantees to stochastic systems.
         </p>
         <div class="card-links">
-          <a class="card-link" href="https://arxiv.org/pdf/2506.22406" target="_blank" rel="noopener">Automatica (under review) <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="card-link" href="https://arxiv.org/pdf/2506.22406" target="_blank" rel="noopener">TCST (under review) <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </li>
@@ -209,9 +210,16 @@ MathJax.Hub.Config({
     I find particular joy in imparting knowledge: my aim is to help students build a rigorous
     command of mathematical tools, formulate technically sound research questions, and communicate
     their work to any audience.
-    I currently mentor three students in my postdoc lab &mdash; a PhD student, an MS student and an undergraduate &mdash; on the construction EV project, where we are
+    I currently mentor four students in my postdoc lab &mdash; a PhD student, an MS student and two undergraduates &mdash; on the construction EV project, where we are
     extending our formulation to handle stochasticity, integrating LLMs, and forecasting PV and load. I am also leading a group of three former colleagues from my PhD lab where we are trying to extend the theory of our baseline-improved EMPC work to uncertain systems.
-    I have been a teaching assistant for three UC San Diego MAE courses &mdash; Signals and Systems,
+  </p>
+  <p class="section-lede">
+    In Fall 2026 I was a co-instructor for Linear Control System Theory at UC San Diego ECE with
+    Prof. Yuanyuan Shi, where I taught five lectures to more than 30 students on the Kalman filter,
+    linear quadratic Gaussian control, minimal realization of systems through Kalman decomposition,
+    model predictive control, and a review of the entire course
+    (<a href="teaching_statement.html#lectures">lecture videos</a>).
+    I have also been a teaching assistant for three UC San Diego MAE courses &mdash; Signals and Systems,
     Experimental Techniques, and Thermodynamics &mdash; covering control, instrumentation and thermal
     fundamentals for more than 500 students.
   </p>
@@ -272,20 +280,29 @@ MathJax.Hub.Config({
 
   <ul class="timeline">
     <li>
+      <span class="timeline-when">November 2026</span>
+      <span class="timeline-where">
+        Our paper on
+        <a href="https://arxiv.org/abs/2611.20392">Probabilistic Power Estimation and MPC-based
+        Scheduling of Construction Electric Vehicles Supported by Mobile Charging Stations</a> has been
+        submitted to the <i>2027 IEEE Power &amp; Energy Society General Meeting (PESGM)</i>.
+      </span>
+    </li>
+    <li>
+      <span class="timeline-when">September 2026</span>
+      <span class="timeline-where">
+        I gave a talk on <i>Powering a decarbonized grid from the edge: Optimization, control, and
+        learning for distributed energy resources</i> at SAFRON 2026,
+        <a href="https://iitgn.ac.in/">IIT Gandhinagar</a>.
+      </span>
+    </li>
+    <li>
       <span class="timeline-when">August 2026</span>
       <span class="timeline-where">
         Our paper on
         <a href="https://arxiv.org/abs/2608.18494">Power Estimation and Optimal Work&ndash;Charging
         Scheduling of Construction Electric Vehicles via Mobile Charging Stations</a> has been
         submitted to <i>IEEE Transactions on Smart Grid</i>.
-      </span>
-    </li>
-    <li>
-      <span class="timeline-when">December 2025</span>
-      <span class="timeline-where">
-        Our paper on
-        <a href="https://arxiv.org/abs/2506.22406">Baseline-improved Economic Model Predictive Control
-        for Optimal Microgrid Dispatch</a> has been submitted to <i>Automatica</i>.
       </span>
     </li>
     <li>
@@ -302,14 +319,6 @@ MathJax.Hub.Config({
       <span class="timeline-when">August 2025</span>
       <span class="timeline-where">I started as a postdoc in UC San Diego ECE.</span>
     </li>
-    <li>
-      <span class="timeline-when">July 2025</span>
-      <span class="timeline-where">
-        I won the <span class="award">third prize</span> in the Graduate Student Poster Contest at
-        IEEE PESGM 2025, for my work on EMPC for optimal microgrid dispatch. The poster is
-        <a href="https://drive.google.com/file/d/1HEugnV7bV1CGsiYK0Q5h4aq1bXeBhHrH/view?usp=drive_link">here</a>.
-      </span>
-    </li>
   </ul>
 </section>
 </div> <!-- .content-inner -->
@@ -322,7 +331,7 @@ MathJax.Hub.Config({
 <span><i class="fa fa-map-marker" aria-hidden="true"></i> Franklin Antonio Hall, Collaboratory 2300</span>
 </div>
 <div id="footer-text">
-Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
+Last edited on December 13<sup>th</sup> 2026  03:17AM (Time Zone: PST).
 </div> <!-- #footer-text -->
 </div> <!-- .footer-inner -->
 </footer>
@@ -394,6 +403,31 @@ Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
   applyTint();
   window.addEventListener('scroll', applyTint, { passive: true });
   window.addEventListener('resize', applyTint);
+  // Lecture videos (teaching page). Each .video-link is an ordinary link to a
+  // YouTube video, wrapped round its poster frame. A plain click swaps the
+  // embedded player in, so the player's script is fetched only for a video
+  // someone actually plays. Modified clicks (new tab, new window) are left to
+  // the link. So is every click when the page is opened straight from disk:
+  // the player identifies the embedding page by its referrer, a file:// page
+  // sends none, and the player then refuses to start.
+  var hosted = location.protocol === 'http:' || location.protocol === 'https:';
+  var videoLinks = document.querySelectorAll('.video-link[data-video]');
+  Array.prototype.forEach.call(videoLinks, function (a) {
+    a.addEventListener('click', function (e) {
+      if (!hosted || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      e.preventDefault();
+      var label = a.getAttribute('aria-label') || 'Lecture video';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(a.getAttribute('data-video')) + '?autoplay=1&rel=0';
+      frame.title = label.replace(/^Play the lecture video: /, '');
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('allowfullscreen', '');
+      a.parentNode.replaceChild(frame, a);
+      frame.focus();
+    });
+  });
 })();
 </script>
 </body>

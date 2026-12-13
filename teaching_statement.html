@@ -48,8 +48,13 @@ MathJax.Hub.Config({
 <h1>Teaching and mentorship</h1>
 </div>
 <p class="section-lede">
-  I have been a teaching assistant for three courses at UC San Diego MAE, totaling more than 500 enrolled students, covering control, instrumentation and thermal fundamentals.
-  On the research side, I currently mentor a PhD student, an MS student and an undergraduate in my postdoc lab on the construction EV project, and lead a group of former colleagues from my PhD lab exploring extensions of my past works. I have also mentored an ECE undergraduate through the department's Alumni Mentorship Program.
+  In Fall 2026 I was a co-instructor for ECE 171B, Linear Control System Theory, at UC San Diego with
+  Prof. Yuanyuan Shi, where I taught five lectures to more than 30 students on the Kalman filter,
+  linear quadratic Gaussian control, minimal realization of systems through Kalman decomposition,
+  model predictive control, and a review of the entire course. I have also been a teaching assistant for three courses at UC San Diego MAE, totaling more than 500 enrolled students, covering control, instrumentation and thermal fundamentals.
+</p>
+<p class="section-lede">
+  On the research side, I currently mentor a PhD student, an MS student and two undergraduates in my postdoc lab on the construction EV project, and lead a group of former colleagues from my PhD lab exploring extensions of my past works. I have also mentored an ECE undergraduate through the department's Alumni Mentorship Program.
 </p>
 <h2>Teaching philosophy</h2>
 <p>
@@ -72,8 +77,139 @@ MathJax.Hub.Config({
   policymaker, and learning to make that switch is part of doing science. In helping students
   develop these skills, I sharpen my own.
 </p>
+<h2 id="lectures">Lecture videos</h2>
+
+<p>
+  These are lectures I gave in ECE 171B, Linear Control System Theory. The
+  <a href="https://www.youtube.com/playlist?list=PLZq7wOTZlV_g">full playlist</a> is on YouTube.
+</p>
+
+<ul class="card-grid lecture-grid">
+
+  <li class="card lecture">
+    <div class="card-media video is-letterboxed">
+      <a class="video-link" href="https://www.youtube.com/watch?v=U4eqCFfUSHg" data-video="U4eqCFfUSHg" aria-label="Play the lecture video: The Kalman filter">
+        <img src="https://i.ytimg.com/vi/U4eqCFfUSHg/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="video-play" aria-hidden="true"><i class="fa fa-play"></i></span>
+      </a>
+    </div>
+    <div class="card-body">
+      <div class="card-tag">Lecture 1 &middot; 77 min</div>
+      <h3 class="card-title">The Kalman filter</h3>
+      <p class="card-text">
+        State estimation when both the dynamics and the measurements are noisy. I set up the
+        Kalman filter for continuous- and discrete-time LTI systems, build intuition through
+        examples, and finally prove its optimality as a state estimator for discrete-time LTI
+        systems.
+      </p>
+      <ul class="tag-list">
+        <li>Process and measurement noise</li>
+        <li>Continuous and discrete time</li>
+        <li>Proof of optimality</li>
+      </ul>
+      <div class="card-links">
+        <a class="card-link" href="https://drive.google.com/file/d/17KWt992_GXom1cKCkrP2S5tyLkNOuW36/view" target="_blank" rel="noopener">Slides <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </li>
+
+  <li class="card lecture">
+    <div class="card-media video is-letterboxed">
+      <a class="video-link" href="https://www.youtube.com/watch?v=zDXa0pHGCGg" data-video="zDXa0pHGCGg" aria-label="Play the lecture video: Kalman decomposition and LQG control">
+        <img src="https://i.ytimg.com/vi/zDXa0pHGCGg/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="video-play" aria-hidden="true"><i class="fa fa-play"></i></span>
+      </a>
+    </div>
+    <div class="card-body">
+      <div class="card-tag">Lecture 2 &middot; 73 min</div>
+      <h3 class="card-title">Kalman decomposition and LQG control</h3>
+      <p class="card-text">
+        The Kalman decomposition splits an LTI system into four subsystems, one for each
+        combination of reachable or not and observable or not. I use it to arrive at minimal
+        realizations, and then cover linear quadratic Gaussian (LQG) control.
+      </p>
+      <ul class="tag-list">
+        <li>Reachability and observability</li>
+        <li>Minimal realization</li>
+        <li>LQG control</li>
+      </ul>
+      <div class="card-links">
+        <a class="card-link" href="https://drive.google.com/file/d/14BnyhOfSADR8L0saBLrK8DkYAy49akrc/view" target="_blank" rel="noopener">Slides <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </li>
+
+  <li class="card lecture">
+    <div class="card-media video is-letterboxed">
+      <a class="video-link" href="https://www.youtube.com/watch?v=uPnWffaN8uA" data-video="uPnWffaN8uA" aria-label="Play the lecture video: Model predictive control, part 1">
+        <img src="https://i.ytimg.com/vi/uPnWffaN8uA/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="video-play" aria-hidden="true"><i class="fa fa-play"></i></span>
+      </a>
+    </div>
+    <div class="card-body">
+      <div class="card-tag">Lecture 3 &middot; 77 min</div>
+      <h3 class="card-title">Model predictive control, part 1</h3>
+      <p class="card-text">
+        A special-topic lecture that introduces model predictive control (MPC) through a
+        motivating example: how MPC differs from discrete-time LQR, how its optimization problem
+        is formulated, and the closed-loop properties it needs, recursive feasibility and
+        stability.
+      </p>
+      <ul class="tag-list">
+        <li>MPC versus discrete-time LQR</li>
+        <li>Problem formulation</li>
+        <li>Recursive feasibility and stability</li>
+      </ul>
+      <div class="card-links">
+        <a class="card-link" href="https://drive.google.com/file/d/1om-VMiLia93WejQPZlSIX3K7YkAq6C0E/view" target="_blank" rel="noopener">Slides <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </li>
+
+  <li class="card lecture">
+    <div class="card-media video is-letterboxed">
+      <a class="video-link" href="https://www.youtube.com/watch?v=por3c_dNg9A" data-video="por3c_dNg9A" aria-label="Play the lecture video: Model predictive control, part 2">
+        <img src="https://i.ytimg.com/vi/por3c_dNg9A/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="video-play" aria-hidden="true"><i class="fa fa-play"></i></span>
+      </a>
+    </div>
+    <div class="card-body">
+      <div class="card-tag">Lecture 4 &middot; 80 min</div>
+      <h3 class="card-title">Model predictive control, part 2</h3>
+      <p class="card-text">
+        The second MPC lecture covers recursive feasibility and stability of tracking MPC with a
+        terminal cost and a terminal region, then moves on to economic MPC and active research
+        directions.
+      </p>
+      <ul class="tag-list">
+        <li>Terminal cost and region</li>
+        <li>Economic MPC</li>
+        <li>Research directions</li>
+      </ul>
+      <div class="card-links">
+        <a class="card-link" href="https://drive.google.com/file/d/16Hfws693Ae3JEPJM6lPdRc7LTj7i-QkX/view" target="_blank" rel="noopener">Slides <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </li>
+
+</ul>
+
+<p class="note">
+  Much of the material in the two MPC lectures is based on
+  <a href="https://1five9.github.io/">Ugo Rosolia's lectures on MPC</a>.
+</p>
 <h2>Teaching experience</h2>
 <ul class="timeline">
+  <li>
+    <span class="timeline-when">Fall 2026</span>
+    <span class="timeline-what">ECE 171B &mdash; Linear Control System Theory</span><br />
+    <span class="timeline-where">
+      Co-Instructor &middot; with Prof. Yuanyuan Shi &middot; 30+ students<br />
+      Taught five lectures: the Kalman filter, linear quadratic Gaussian control, minimal
+      realization of systems through Kalman decomposition, model predictive control, and a review
+      of the entire course.
+    </span>
+  </li>
   <li>
     <span class="timeline-when">Winter 2025</span>
     <span class="timeline-what">MAE 143A &mdash; Signals and Systems</span><br />
@@ -318,7 +454,7 @@ MathJax.Hub.Config({
 <ul class="timeline">
   <li>
     <span class="timeline-when">Summer 2026 &ndash; Present</span>
-    <span class="timeline-what">Joyce Bao &mdash; BS student, UC San Diego Data Science</span><br />
+    <span class="timeline-what">Aditi Kadigari and Joyce Bao &mdash; BS students, UC San Diego MAE</span><br />
     <span class="timeline-where">
       Mentoring the development of PV and load forecasting algorithms for the construction EV project.
     </span>
@@ -353,8 +489,8 @@ MathJax.Hub.Config({
     <span class="timeline-what">Shubhan Mital &mdash; MS student, UC San Diego ECE</span><br />
     <span class="timeline-where">
       Mentoring his work on the construction EV project, extending our formulation to handle
-      stochasticity using model predictive control. The work is being written up as a co-first-authored
-      <a href="publications.html">paper</a> for IEEE PESGM 2027.
+      stochasticity using model predictive control. The work is now a co-first-authored
+      <a href="https://arxiv.org/abs/2611.20392">paper</a>, under review at IEEE PESGM 2027.
     </span>
   </li>
   <li>
@@ -375,7 +511,7 @@ MathJax.Hub.Config({
 <span><i class="fa fa-map-marker" aria-hidden="true"></i> Franklin Antonio Hall, Collaboratory 2300</span>
 </div>
 <div id="footer-text">
-Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
+Last edited on December 13<sup>th</sup> 2026  03:17AM (Time Zone: PST).
 </div> <!-- #footer-text -->
 </div> <!-- .footer-inner -->
 </footer>
@@ -447,6 +583,31 @@ Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
   applyTint();
   window.addEventListener('scroll', applyTint, { passive: true });
   window.addEventListener('resize', applyTint);
+  // Lecture videos (teaching page). Each .video-link is an ordinary link to a
+  // YouTube video, wrapped round its poster frame. A plain click swaps the
+  // embedded player in, so the player's script is fetched only for a video
+  // someone actually plays. Modified clicks (new tab, new window) are left to
+  // the link. So is every click when the page is opened straight from disk:
+  // the player identifies the embedding page by its referrer, a file:// page
+  // sends none, and the player then refuses to start.
+  var hosted = location.protocol === 'http:' || location.protocol === 'https:';
+  var videoLinks = document.querySelectorAll('.video-link[data-video]');
+  Array.prototype.forEach.call(videoLinks, function (a) {
+    a.addEventListener('click', function (e) {
+      if (!hosted || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      e.preventDefault();
+      var label = a.getAttribute('aria-label') || 'Lecture video';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(a.getAttribute('data-video')) + '?autoplay=1&rel=0';
+      frame.title = label.replace(/^Play the lecture video: /, '');
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('allowfullscreen', '');
+      a.parentNode.replaceChild(frame, a);
+      frame.focus();
+    });
+  });
 })();
 </script>
 </body>

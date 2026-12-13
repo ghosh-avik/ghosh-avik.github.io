@@ -50,21 +50,31 @@ MathJax.Hub.Config({
 <ul class="timeline">
 
   <li>
+    <span class="timeline-when">November 2026</span>
+    <span class="timeline-where">
+      Our paper on
+      <a href="https://arxiv.org/abs/2611.20392">Probabilistic Power Estimation and MPC-based
+      Scheduling of Construction Electric Vehicles Supported by Mobile Charging Stations</a> has been
+      submitted to the <i>2027 IEEE Power &amp; Energy Society General Meeting (PESGM)</i>.
+    </span>
+  </li>
+
+  <li>
+    <span class="timeline-when">September 2026</span>
+    <span class="timeline-where">
+      I gave a talk on <i>Powering a decarbonized grid from the edge: Optimization, control, and
+      learning for distributed energy resources</i> at SAFRON 2026,
+      <a href="https://iitgn.ac.in/">IIT Gandhinagar</a>.
+    </span>
+  </li>
+
+  <li>
     <span class="timeline-when">August 2026</span>
     <span class="timeline-where">
       Our paper on
       <a href="https://arxiv.org/abs/2608.18494">Power Estimation and Optimal Work&ndash;Charging
       Scheduling of Construction Electric Vehicles via Mobile Charging Stations</a> has been
       submitted to <i>IEEE Transactions on Smart Grid</i>.
-    </span>
-  </li>
-
-  <li>
-    <span class="timeline-when">December 2025</span>
-    <span class="timeline-where">
-      Our paper on
-      <a href="https://arxiv.org/abs/2506.22406">Baseline-improved Economic Model Predictive Control
-      for Optimal Microgrid Dispatch</a> has been submitted to <i>Automatica</i>.
     </span>
   </li>
 
@@ -131,7 +141,7 @@ MathJax.Hub.Config({
 <span><i class="fa fa-map-marker" aria-hidden="true"></i> Franklin Antonio Hall, Collaboratory 2300</span>
 </div>
 <div id="footer-text">
-Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
+Last edited on December 13<sup>th</sup> 2026  03:17AM (Time Zone: PST).
 </div> <!-- #footer-text -->
 </div> <!-- .footer-inner -->
 </footer>
@@ -203,6 +213,31 @@ Last edited on November 8<sup>th</sup> 2026  01:00PM (Time Zone: PST).
   applyTint();
   window.addEventListener('scroll', applyTint, { passive: true });
   window.addEventListener('resize', applyTint);
+  // Lecture videos (teaching page). Each .video-link is an ordinary link to a
+  // YouTube video, wrapped round its poster frame. A plain click swaps the
+  // embedded player in, so the player's script is fetched only for a video
+  // someone actually plays. Modified clicks (new tab, new window) are left to
+  // the link. So is every click when the page is opened straight from disk:
+  // the player identifies the embedding page by its referrer, a file:// page
+  // sends none, and the player then refuses to start.
+  var hosted = location.protocol === 'http:' || location.protocol === 'https:';
+  var videoLinks = document.querySelectorAll('.video-link[data-video]');
+  Array.prototype.forEach.call(videoLinks, function (a) {
+    a.addEventListener('click', function (e) {
+      if (!hosted || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      e.preventDefault();
+      var label = a.getAttribute('aria-label') || 'Lecture video';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(a.getAttribute('data-video')) + '?autoplay=1&rel=0';
+      frame.title = label.replace(/^Play the lecture video: /, '');
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('allowfullscreen', '');
+      a.parentNode.replaceChild(frame, a);
+      frame.focus();
+    });
+  });
 })();
 </script>
 </body>
